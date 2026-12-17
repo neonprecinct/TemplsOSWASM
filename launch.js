@@ -144,7 +144,7 @@ function guide(){
    ["First time here?","Choose Live CD and launch. Try 6*7; at the prompt, or select Guided tour before launch."],
    ["Keep your work","Enter a name for a fresh session. Save your files in TempleOS, then use Session → Sync & end session. Pick the name here to resume."],
    ["Disks and backups","Browser disks stay in this profile. Local disks use .tvol files. Back up saves a .tsession with the name and disk. Restore creates a separate copy."],
-   ["Full screen","Use Menu to bring the toolbar back. If your browser reserves Esc, press F11 from the desktop for full screen. Tap Esc in TempleOS or hold it to show the menu."],
+   ["Full screen","The button fills your tab. Press F11 for the entire display. Tap Esc in TempleOS or hold it for Menu. The optional local add-on can toggle the browser window in one click."],
    ["Display and keys","Original keeps the 640 × 480, 16-color display. Fit window changes the resolution. Keys sends function keys and Escape directly. Alt+Shift+O toggles the toolbar."]
  ]){
    const section=document.createElement("section"),heading=document.createElement("strong");
@@ -177,6 +177,15 @@ function display(){
      setMode(value);close();
    },active?"selected":"").setAttribute("aria-pressed",String(active));
  }
+ if(!windowFull && !nativeFull() && document.fullscreenEnabled &&
+    document.documentElement.dataset.templeWindow!=="ready"){
+   action("Website fullscreen · Esc may exit","expand",async()=>{
+     close();
+     try{await document.documentElement.requestFullscreen({navigationUI:"hide"});}
+     catch{if(machine&&!nativeFull())expandTab();}
+   }).id="websiteFull";
+   text("This hides browser bars on supported devices. Use the on-screen Esc key in this mode. For keyboard controls, use F11.");
+ }
 }
 // F11 is owned by the browser. Its window mode and the page Fullscreen
 // API can change independently, including while a guest is restarting.
@@ -191,7 +200,10 @@ function displayButtons(){
  const label=windowFull&&!helper?"Exit with F11":full?"Exit full screen":"Full screen";
  const button=$("expand");
  button.querySelector("span").textContent=label;
- button.title=label;
+ const tabOnly=!full&&!helper;
+ button.title=tabOnly?"Fill the tab and keep Esc in TempleOS. Press F11 to hide browser bars.":label;
+ $("fullKey").hidden=!tabOnly;
+ $("fill").hidden=tabOnly;
  button.setAttribute("aria-label",label);
  button.setAttribute("aria-pressed",String(full));
  $("escape").hidden=!immersive();
@@ -209,6 +221,12 @@ function fillTab(on,notify=true){
  toolbar(on);
  if(on&&notify)toast("Tap Esc for TempleOS · Hold Esc for the menu · F11 for full screen",4200);
  else $("toast").hidden=true;
+}
+function expandTab(){
+ // A website fullscreen request can consume the first Escape before
+ // the guest sees it. Remain in the page until the user presses F11.
+ fillTab(true,false);
+ toast("Tab filled. Press F11 to hide the browser bars. Tap Esc in TempleOS or hold it for Menu.",4700);
 }
 function hideTools(){
  if(nativeFull()||windowFull)toolbar(true);
@@ -391,7 +409,7 @@ $("expand").onclick=async event=>{
    const previous=windowFull;
    windowPending=setTimeout(()=>{
      syncWindow();
-     if(machine&&previous===windowFull)toast("Press F11 to toggle full screen.");
+     if(machine&&previous===windowFull){if(!windowFull)expandTab();else toast("Press F11 to leave full screen.");}
    },1800);
    return;
  }
@@ -400,15 +418,7 @@ $("expand").onclick=async event=>{
    machine.frame.contentWindow.focus();return;
  }
  if(nativeFull()){await document.exitFullscreen().catch(()=>toolbar(false));return;}
- try{
-   if(!document.fullscreenEnabled)throw new Error("Fullscreen unavailable");
-   await document.documentElement.requestFullscreen({navigationUI:"hide"});
- }catch{
-   if(machine&&!nativeFull()){
-     fillTab(true,false);
-     toast("Toolbar hidden. Press F11 for full screen or use Menu to return.");
-   }
- }
+ expandTab();
 };
 $("screen").onclick=display;
 $("screen").setAttribute("aria-label","Display settings");
