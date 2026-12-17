@@ -1,0 +1,7 @@
+# Keep the published checksums valid on every platform.
+* -text
+*.wasm binary
+*.dat binary
+*.ISO binary
+*.png binary
+*.inc -diff
