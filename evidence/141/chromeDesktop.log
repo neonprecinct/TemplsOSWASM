@@ -1,0 +1,38 @@
+Private headless Weston and rootful Xwayland confirmed via peer PID 1200843 1200857
+Chrome 159.0.8154.58
+Release launcher SHA-256 8f3b06c0c0a3108fc6144ebd57d803c67fe7a4b2a7a7c6fa7f863f05e0da36a0
+_NET_CLIENT_LIST(WINDOW): window id # 0x600003
+
+WM_CLASS(STRING) = "google-chrome (/tmp/tmpn_dj2l2c/chrome-profile)", "Google-chrome"
+_NET_WM_NAME(UTF8_STRING) = "TempleOS · Launch - Google Chrome"
+
+before [1088, 525, 1120, 710, 1440, 900, True, 'false']
+tab-escape [1088, 525, 1120, 710, 1440, 900, True, 'true']
+PASS trusted Full screen click then physical Escape without add-on or F11. Tab still filled, GetKey returned 27.
+full [1440, 844, 1440, 900, 1440, 900, True, 'true']
+escape [1440, 844, 1440, 900, 1440, 900, True, 'true']
+0.000299s                                           TempleOS V5.03
+T:/Home>GetKey;
+0.467400s ans=0x0000001B=27                 Public Domain Operating System
+T:/Home>
+                       
+PASS brief Escape returned 27 then 6*7 returned 42
+held [1088, 525, 1120, 710, 1440, 900, True, 'false']
+Toolbar visible True F11 dimensions unchanged False
+Escape keydowns 29 marked repeat 28
+After hold 0.000500s                                           TempleOS V5.03
+T:/Home>GetKey;
+                                            Public Domain Operating System
+
+                                        ????????????, ?????????????????????
+
+    
+resume [1088, 525, 1120, 710, 1440, 900, True, 'false']
+After q 0.000500s                                           TempleOS V5.03
+T:/Home>GetKey;
+2.823299s ans=0x00000071=113                Public Domain Operating System
+T:/Home>
+                                        ????????????, ???????????????????
+PASS 1.75 second Escape hold returned the toolbar, GetKey remained pending until q
+PASS subsequent Escape tap delivered 27
+PASS real desktop F11 retained on tap and left via hold or F11 toggle

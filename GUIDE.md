@@ -1,4 +1,4 @@
-# TempleOS V5.03 · Web launcher 140
+# TempleOS V5.03 · Web launcher 141
 
 Run `./start` from the extracted folder with Python 3 and open the printed address, normally [127.0.0.1:8101](http://127.0.0.1:8101/). On Windows run `python -m http.server 8101 --bind 127.0.0.1` from that folder. Leave the server running. All files and disk operations stay local.
 
@@ -6,7 +6,7 @@ Run `./start` from the extracted folder with Python 3 and open the printed addre
 
 Choose **Launch TempleOS** for a fresh desktop. Enter `6*7;` and press Enter, or select **Guided tour** before launching. To keep your work, save your documents in TempleOS, then choose **Session → Sync & end session**.
 
-**Full screen** expands the view and hides the toolbar. Select **Menu** to bring it back. On desktop, pressing **F11** also hides the toolbar automatically. This is the easiest way to keep physical Escape working in Firefox and Chrome without installing anything.
+**Full screen** fills the tab and hides the toolbar. Tap **Esc** to exit a guest program. Hold it for about 1.2 seconds or select **Menu** to bring the toolbar back. To hide browser bars as well, press **F11** on desktop Chrome or Firefox. Press **F11** again to restore the window.
 
 For a button that uses the same browser window mode as F11, load the separate **TempleOS-Fullscreen-140** add-on. Its README explains Chrome's **Load unpacked** and Firefox's **Load Temporary Add-on**. It only handles trusted clicks on the local launcher at port 8101. Firefox removes the temporary add-on on restart. The port also works without it.
 
@@ -63,9 +63,10 @@ A `.tvol` contains RedSea sectors relative to the matching `volume.dat`. Keep th
 | Action | What to expect |
 | --- | --- |
 | **Full screen** with the optional add-on, or **F11** | The whole browser window expands. Tap Esc for TempleOS. Hold it for about 1.2 seconds to show the menu without closing the guest program. Chrome may also leave fullscreen on a hold. Firefox stayed fullscreen in our tests. |
-| **Full screen** without the add-on | The launcher requests website fullscreen. Allow keyboard access if offered. A browser can reserve Esc for leaving this mode. Send Esc using the on-screen button or **Ctrl + [**. To use the physical Esc key, return to the normal window and press F11. |
+| **Full screen** without the add-on | Use the whole tab and keep physical Esc in TempleOS. Press **F11** to hide browser bars as well. |
+| **Display → Website fullscreen** | Optionally hide browser bars using the website fullscreen API. The browser can reserve Esc for leaving this mode. Send Escape with the on-screen **Esc** button or **Ctrl + [**. |
 | **Menu** | Reveal the toolbar. With the add-on, select **Exit full screen** to restore the window. A browser window expanded using F11 can always be toggled with F11. |
-| **Up chevron** | Hide the toolbar inside the current tab. This also works when website fullscreen is unavailable. |
+| **Up chevron** | Hide the toolbar again when the browser window or website is already fullscreen. |
 | **Alt+Shift+O** | Toggle the toolbar. When it reappears the Session button has keyboard focus. |
 
 Use the **Keys** menu if the keyboard or browser intercepts a function key. At the prompt and in the document editor the port supports the original bindings.

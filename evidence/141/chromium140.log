@@ -1,0 +1,20 @@
+Bound inputs {"launcher": "8f3b06c0c0a3108fc6144ebd57d803c67fe7a4b2a7a7c6fa7f863f05e0da36a0", "kernel": "0a546be760e922ec8df14a8efb362dbd28bc7ff501addcc1a873d757de1e238e", "addon": {"click.js": "dbd18289d9bc29c5ac005c5c41a32a4fd1b02b2c480be1c231026fe27a847809", "manifest.json": "5da3f41a84194ce604b796ca45b43e82bd2d7973595219bd4ffb51c0f59fc482", "window.js": "9ff8a5f916f5c69db7fbb49b6b3e9081e5d847fece55a839bf8ee54c5810cdab"}}
+Verified private Weston and peer PID Xwayland, metacity 1204227 1204231 1204266
+Chromium 159.0.8154.58
+PASS unpacked extension ready ['chrome-extension://fbhgieeoaoggokejnhoikcjkkimbmgek/window.js']
+Window WM_CLASS(STRING) = "chromium-browser (/tmp/tmpn_tla3um/profile)", "Chromium-browser"
+_NET_WM_NAME(UTF8_STRING) = "TempleOS · Live CD - Chromium"
+before inner, outer, screen, DOM, media, toolbar hidden [1088, 525, 1120, 710, 1440, 900, False, False, False] X11 fullscreen False
+entered inner, outer, screen, DOM, media, toolbar hidden [1440, 844, 1440, 900, 1440, 900, False, True, True] X11 fullscreen True
+Physical Escape 0.09 s 2 events 0 repeats, guest forwarding ['keydown', 'keyup']
+tap inner, outer, screen, DOM, media, toolbar hidden [1440, 844, 1440, 900, 1440, 900, False, True, True] X11 fullscreen True
+PASS Escape tap delivered 27, 6*7 returned 42, native window stayed fullscreen
+restored inner, outer, screen, DOM, media, toolbar hidden [1088, 525, 1120, 710, 1440, 900, False, False, False] X11 fullscreen False
+PASS trusted toolbar click restored original window geometry
+again inner, outer, screen, DOM, media, toolbar hidden [1440, 844, 1440, 900, 1440, 900, False, True, True] X11 fullscreen True
+Physical Escape 1.75 s 30 events 28 repeats, guest forwarding []
+held inner, outer, screen, DOM, media, toolbar hidden [1088, 525, 1120, 710, 1440, 900, False, False, False] X11 fullscreen False
+PASS hold returned toolbar, GetKey remained pending until q=113
+Browser handled long-Escape exit. Geometry matched initial True
+PASS physical Escape and trusted toolbar clicks with no DOM fullscreen
+Launcher events [['launch', True], ['expand', True], ['temple-window-changed', None], ['reveal', True], ['expand', True], ['temple-window-changed', None], ['expand', True], ['temple-window-changed', None]] errors []

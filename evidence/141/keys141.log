@@ -1,0 +1,10 @@
+PASS toolbar Shift+F7 '0.000499s\nT:/Home>\nMark 10:30\n\nand brethren, and sisters, and mothers\n and children, and lands, with'
+PASS physical F7 with Unidentified key and Shift '0.000299s\nT:/Home>\nMark 3:18\n\nJames the son of Alphaeus, and Thaddae\ns, and Simon the Canaanite,\n3:1'
+PASS F7 by toolbar and physical scan with Unidentified key, Esc clears the inserted word
+PASS keyboard Shift+F7 '0.000299s\nT:/Home>\nLamentations 3:12\n\n\n3:12 He hath bent his bow, and set me\ns a mark for the arrow.'
+PASS toolbar after browser disk restart '0.000399s\nT:/Home>\nJudges 3:24\n\n3:24 When he was gone out, his servant\n came; and when they saw that'
+PASS toolbar in fullscreen '0.000399s\nT:/Home>\n2 Chronicles 7:1\n\nthe glory of the LORD filled the house\n\n\n7:2 And the priests co'
+PASS toolbar Shift+F6, Shift+Esc and prompt
+PASS toolbar F6, two settings dialogs, timer samples 11 and <Song>
+PASS Unidentified physical F6 Shift+F6, Shift+Esc and prompt
+PASS Unidentified physical F6 F6, two settings dialogs, timer samples 11 and <Song>

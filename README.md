@@ -26,9 +26,9 @@ Keep your own backup. Clearing site data can remove saved disks. The guest does 
 
 ## Full screen and keyboard
 
-Press **F11** from the desktop to expand the browser window and hide the toolbar. Tap **Esc** to send Escape to a program. Hold it for about 1.2 seconds to bring the toolbar back. Chrome may also leave fullscreen on a long hold. **Menu** restores the controls.
+Click **Full screen** to fill the tab. Tap **Esc** to send Escape to a program. Hold it for about 1.2 seconds or select **Menu** to bring back the toolbar. For the entire display, press **F11** on desktop Chrome or Firefox. Chrome may also leave fullscreen on a long hold.
 
-The website fullscreen API lets the browser reserve Esc. Use **F11** if you want to keep physical Escape inside TempleOS. The optional [window fullscreen add-on](TempleOS-Fullscreen-140/) works only on the local launcher at `127.0.0.1:8101`.
+**Display → Website fullscreen** can hide browser bars on supported devices, but the browser may reserve Esc in that mode. Use the on-screen **Esc** button or **Ctrl + [**. The optional [window fullscreen add-on](TempleOS-Fullscreen-140/) gives one-click window fullscreen only on the local launcher at `127.0.0.1:8101`.
 
 | Control | Use |
 | --- | --- |
@@ -52,7 +52,7 @@ On Windows, open the extracted directory and run `py -m http.server 8101 --bind 
 
 ## Implementation and verification
 
-- [Build 140 guide](GUIDE.md) and [browser tests](TESTS.md) describe the launcher, disk handling and the optional add-on.
+- [Build 141 guide](GUIDE.md) and [browser tests](TESTS.md) describe the launcher, disk handling and the optional add-on.
 - [Build inputs](source/) and [rebuild script](rebuild) accompany the WebAssembly module. Use `sha256sum -c SHA256SUMS` to check the files in this checkout.
 - [Mounted compiler project](https://neonprecinct.github.io/TemplsOSWASM/project.html) and [compiler procedures](https://neonprecinct.github.io/TemplsOSWASM/compiler.html) provide separate compiler checks.
 - The earlier build 136 passed a fixed 200-check workflow review. The source inventory counted 2,867 HolyC bodies with at least partial work, including target adaptations. Execution evidence covered 2,064 definitions. Neither figure establishes that every TempleOS program or hardware feature works in a browser.
