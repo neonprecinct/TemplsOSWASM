@@ -1,0 +1,4 @@
+/usr/bin/google-chrome 159.0.8154.58
+PASS chromium Escape tap returned 27 with Fill retained, native fullscreen available True
+PASS chromium sent Escape repeats before and after toolbar restoration
+PASS chromium Escape hold restored toolbar in 1.23 s, waiting GetKey returned 97, prompt returned 91, no fullscreen transitions

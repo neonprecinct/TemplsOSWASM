@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TempleOS · Partial WebAssembly port</title>
+<link rel="icon" href="data:,">
+<style>
+  body { margin: 0; background: white; }
+  canvas { display: block; image-rendering: pixelated; }
+  output { font: 16px monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  output[role=alert] { display:block; box-sizing:border-box; width:min(48rem,96%); margin:2em auto; color:navy; background:#eee; padding:1em; border:3px double navy; line-height:1.4; }
+  output[role=alert]::first-line { font-weight:bold; }
+  output[role=alert] button, output[role=alert] a { display:inline-block; text-decoration:none; font:inherit; cursor:pointer; color:navy; background:white; border:1px solid navy; padding:.3em .8em; margin:.8em .7em 0 0; }
+  output[role=alert] :is(a,button):is(:focus-visible,:hover) { color:white; background:navy; }
+  output[role=alert] + canvas { display:none; }
+  #drive { width:min(512px, 84vw); max-height:calc(100dvh - 64px); color:navy; background:#eee; font:15px/1.25 monospace; border:3px double navy; }
+  #drive::backdrop { background:rgba(0,0,70,.3); }
+  #drive h2 { background:navy; color:white; font:inherit; padding:4px; margin:0 0 1em; }
+  #drive p { color:#006000; margin:8px 0; }
+  #drive summary { cursor:pointer; }
+  #drive a { color:navy; }
+  #drive hr { border:0; border-top:1px solid #aaa; margin:7px 0; }
+  #drive button { font:inherit; cursor:pointer; color:navy; background:white; border:1px solid navy; padding:4px 10px; margin:4px 0; }
+  #drive button:focus-visible, #drive button:hover { background:navy; color:white; }
+</style>
+<output>Loading TempleOS…</output>
+<canvas aria-label="TempleOS terminal"></canvas>
+<dialog id="drive" aria-labelledby="driveTitle">
+  <h2 id="driveTitle">T:/ &nbsp; RedSea drive &nbsp; [Shift+F2]</h2>
+  Save open files in TempleOS first. Restore replaces the session after a clean startup. To run saved startup files, boot a trusted disk in the launcher.
+  <p role="status"></p>
+  <button value="save">Save in browser</button>
+  <button value="restore">Restore</button>
+  <button value="forget">Delete copy</button>
+  <hr>
+  <button value="download">Download backup</button>
+  <button value="upload">Load backup</button>
+  <input aria-label="Load backup file" type="file" accept=".tvol" hidden>
+  <hr>
+  <button value="install">Download fresh RedSea drive</button>
+  <div>Adds missing Home files and omits the PC kernel and compiler binaries. For this browser port only.</div>
+  <hr>
+  <button value="downloadISO">Download M: image</button>
+  <button value="mountISO">Mount data ISO</button>
+  <div>Use RedSeaISO images from this port. M: is read-only.
+    Enter <code>Unmount('M');</code> at the prompt to release it.</div>
+  <hr>
+  <button value="fat">Download A: as FAT32</button>
+  <button value="mountFAT">Mount FAT32 image</button>
+  <button value="exportFAT">Download mounted F:</button>
+  <div>Exports files from an idle A: to a 64 MiB data image.
+    Use this port's 64 MiB FAT32 images on F:. Download F: to save edits
+    before leaving the drive and running <code>FAT32Unmount;</code>.</div>
+  <hr>
+  <details id="offline">
+    <summary>Offline startup</summary>
+    <div>Cache the launcher and startup files (about 54 MiB). Choose Save in browser separately to keep edits to T:.</div>
+    <button value="offline">Save offline startup</button>
+    <button value="removeOffline">Remove startup files</button>
+    <div><a hidden target="_blank" rel="noopener">Open offline copy</a></div>
+  </details>
+  <button value="close">Close</button>
+</dialog>
+<script type="module">
+  const status = document.querySelector("output");
+  // This code must work even if the main JS module never arrived.
+  async function offerSavedStartup() {
+    if (!navigator.serviceWorker || !window.caches) return;
+    const root = new URL("./", document.baseURI);
+    if (root.pathname.endsWith("/offline/")) return;
+    const url = new URL("offline/", root);
+    const reg = await navigator.serviceWorker.getRegistration(url.href);
+    if (reg?.scope !== url.href ||
+        reg.active?.scriptURL !== new URL("offline-worker.js", root).href) return;
+    const name = "TempleOS startup v1 " + root.href;
+    if (!await caches.has(name)) return;
+    const cache = await caches.open(name);
+    const urls = new Set((await cache.keys()).map(key => key.url));
+    for (const file of ["index.html", "browser.js", "input.js", "persistence.js", "temple.wasm", "volume.dat"])
+      if (!urls.has(new URL(file, root).href)) return;
+    const open = document.createElement("a");
+    open.textContent = "Open offline copy";
+    open.href = url.href;
+    status.append(open);
+  }
+  // Browsers cache a rejected module import by URL for this page. A
+  // distinct URL lets a single interrupted download recover without
+  // reloading the other modules or running a second kernel.
+  async function loadModule(name) {
+    const url = new URL(name, document.baseURI);
+    try {
+      try {
+        return await import(url.href);
+      } catch (error) {
+        if (!(error instanceof TypeError) || url.pathname.endsWith("/offline/" + name))
+          throw error;
+        await new Promise(resolve => setTimeout(resolve, 300));
+        const retry = new URL(url);
+        retry.searchParams.set("retry", "1");
+        return await import(retry.href);
+      }
+    } catch (error) {
+      throw new Error("Could not load " + url.href + "\n" + error, {cause: error});
+    }
+  }
+  try {
+    if (location.protocol === "file:")
+      throw new Error("This page needs an HTTP server to load JavaScript and WebAssembly.");
+    const [app, input, persistence] = await Promise.all(
+        ["browser.js", "input.js", "persistence.js"].map(loadModule));
+    const host = window.frameElement?.templeHost;
+    const session = await app.start(input, persistence, host);
+    host?.ready(session);
+    status.remove();
+  } catch (err) {
+    status.setAttribute("role", "alert");
+    status.textContent = "TempleOS startup failed\n" + err.message +
+        "\n\nRun ./start from the extracted package root and open the HTTP address it prints." +
+        "\nKeep the server running while loading the page.\n";
+    if (location.protocol !== "file:") {
+      const retry = document.createElement("button");
+      retry.textContent = "Retry";
+      retry.onclick = () => location.reload();
+      status.append(retry);
+      // Storage can be disabled. Retry must still work in that case.
+      offerSavedStartup().catch(() => {});
+    }
+    if (window.frameElement?.templeHost) window.frameElement.templeHost.failed(err);
+    else console.error(err);
+  }
+</script>
+</html>

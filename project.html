@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mounted compiler project · TempleOS V5.03</title>
+<link rel="icon" href="data:,">
+<style>
+body{background:#eef2fa;color:#141c3c;margin:5vh auto;padding:0 5%;max-width:68rem;font:16px/1.5 system-ui}
+header,pre,a{font-family:monospace}header{color:#374796;font-weight:bold;letter-spacing:.1em}
+h1{font-size:clamp(1.5rem,4vw,2.6rem);letter-spacing:-.035em;margin:.3em 0}
+p{max-width:80ch}
+pre{background:#111938;color:#e5ebff;padding:1.25rem;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:.5em;min-height:10rem;max-height:45vh;overflow:auto;font:14px/1.5 monospace}
+pre[data-state=failed]{border-left:5px solid #df624c}
+pre[data-state=passed]{border-left:5px solid #23aa83}
+nav{display:flex;flex-wrap:wrap;gap:1.5em}a{color:#183695}
+</style>
+<header>TEMPLEOS V5.03 &nbsp; / &nbsp; COMPILER CHECKS</header>
+<h1>Mounted compiler project</h1>
+<p>The first build uses <code>Compiler.PRJ</code> on a disposable drive. The test disconnects the original compiler and runs two more builds. All three generations must reproduce the multiplication and factorial examples. The last two builds must match byte for byte.</p>
+<p>The third compiler runs 11 more programs with 779 expected outcomes. The browser still supplies the WebAssembly runtime and guest services.</p>
+<pre aria-live="polite">Building the first compiler from the mounted project…</pre>
+<nav><a href="./">Open the desktop</a><a href="compiler.html">Check individual procedures</a><a id="report" hidden download="project-cycle.json">Save project evidence</a></nav>
+<script type="module">
+const panel=document.querySelector("pre"), link=document.querySelector("#report");
+let worker;
+function finish(state){
+  panel.dataset.state=state;
+  worker?.terminate();
+}
+function fail(error){
+  panel.textContent+="\n"+error;
+  finish("failed");
+}
+try {
+  worker=new Worker("projectworker.js",{type:"module"});
+  worker.onerror=e=>fail(e.message||"The project worker stopped.");
+  worker.onmessage=({data})=>{
+    if(data.error){console.error(data.stack);panel.dataset.trace=data.stack||"";return fail(data.error)}
+    if(data.log){panel.textContent+="\n"+data.log;panel.scrollTop=panel.scrollHeight}
+    if(data.report?.complete){
+      const r=data.report, g=r.generations, backend=g?.[2]?.backend;
+      if(g?.length!==3 || !r.repeatIdentical || backend?.programs!==11 || backend?.outcomes!==779)
+        return fail("The three-generation check or the backend check is incomplete.");
+      panel.textContent+="\nKernel SHA-256 "+r.moduleSha256+"\nRebuilt compiler SHA-256 "+g[2].sha256;
+      panel.scrollTop=panel.scrollHeight;
+      const json=JSON.stringify(data.report,null,2)+"\n";
+      link.href=URL.createObjectURL(new Blob([json],{type:"application/json"}));
+      link.hidden=false;
+      finish("passed");
+    }
+  };
+} catch(e){fail(e)}
+</script>
+</html>

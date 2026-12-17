@@ -1,0 +1,6 @@
+Chromium 160.0.8195.19 http://127.0.0.1:8120/
+PASS two Live CD saves, distinct named disks, first disk unchanged after second save
+PASS named restart read 735 and executed Once to 846, second disk untouched
+PASS rename preserved current and recovery bytes 1f9333e88bae35c6cbc4a57387799c13f917d184adf24abb8cbf39acf498267d
+PASS discard lost only unsynced 957, named sessions reopened with 624 and 735
+PASS previous download booted to 513 with neither saved drive changed eb3b7f9a4daee1331997762aa0525f9c8710566a290e05c6a7b17668f9718bd5

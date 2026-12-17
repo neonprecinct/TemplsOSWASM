@@ -1,0 +1,3 @@
+PASS last-local handle upgraded and named without a picker or file change
+PASS legacy T: rename and distinct captions even on literal duplicate labels ['Project (2) (2)', 'Project (3)', 'Project (2)']
+PASS local backup restored as a new browser disk, Legacy.HC returned 564, file unchanged

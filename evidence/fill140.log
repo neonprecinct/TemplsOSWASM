@@ -1,0 +1,11 @@
+Chromium 160.0.8195.19
+PASS chromium Escape tap returned 27 with Fill retained, native fullscreen available True
+PASS chromium sent Escape repeats before and after toolbar restoration
+PASS chromium Escape hold restored toolbar in 1.22 s, waiting GetKey returned 97, prompt returned 91, no fullscreen transitions
+Chromium 160.0.8195.19
+PASS embedded Escape tap returned 27 with Fill retained, native fullscreen available False
+PASS embedded sent Escape repeats before and after toolbar restoration
+PASS embedded Escape hold restored toolbar in 1.22 s, waiting GetKey returned 97, prompt returned 91, no fullscreen transitions
+Firefox 162.0
+PASS firefox Escape tap returned 27 with Fill retained, native fullscreen available True
+PASS firefox Escape hold restored toolbar in 1.21 s, waiting GetKey returned 97, prompt returned 91, no fullscreen transitions

@@ -1,0 +1,4 @@
+Chromium 160.0.8195.19 http://127.0.0.1:8120/
+PASS Disk controls save appeared immediately after Dispose without reloading
+PASS Shift+F2 restored 407, then saved 409 with named recovery history and default intact
+PASS Shift+F2 deletion removed only the named session, default still returns 301

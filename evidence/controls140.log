@@ -1,0 +1,9 @@
+PASS yellow terminal cursor [72, 176] 11 transitions over 2.1s, median half-period 201.0 ms
+PASS yellow terminal cursor [88, 176] 11 transitions over 2.1s, median half-period 183.0 ms
+Fullscreen keyboard mode locked
+PASS Escape delivered 27 to GetKey, full screen retained and shell returned 91
+PASS holding Escape left fullscreen without answering GetKey
+Fullscreen keyboard mode fallback
+PASS Control+[ delivered 27 to GetKey, full screen retained and shell returned 91
+Fullscreen keyboard mode fallback
+PASS button delivered 27 to GetKey, full screen retained and shell returned 91

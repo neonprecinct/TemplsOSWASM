@@ -1,0 +1,20 @@
+Firefox 162.0
+PASS live CD (640, 480) Take Tour T:/Home>
+PASS file created (640, 480) =56
+PASS saved browser disk
+PASS download 2144
+PASS browser disk (640, 480) Take Tour NO T:/Home>
+PASS browser file (640, 480) =56
+PASS resized (1280, 727) =56
+PASS browser Sync now survived disposal (1280, 727) =88
+PASS browser Sync to new session (1280, 727) =99
+PASS browser Sync & end session (1280, 727) =108
+PASS local file (1280, 727) =56
+PASS mismatch and cancellation preserved guest (1280, 727) =117
+PASS Firefox verified download with original filename TempleOS-2026-12-17T23-33-26-291Z.tvol
+PASS local verified restart (1280, 727) =126
+PASS original disk unchanged, final download 3692 88360895765222b3a4b1beb2eaab68d10f4e586b1aac5d8d55c797f782b757c0
+PASS local verified end and relaunch (1280, 727) =135
+PASS installed disk 38984912
+PASS fresh install (1280, 727) =66
+PASS Firefox launcher

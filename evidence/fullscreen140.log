@@ -1,0 +1,4 @@
+Chromium 160.0.8195.19 http://127.0.0.1:8101/
+PASS native one-click entry, reveal, exit, live prompt 
+PASS embedded one-click entry, reveal, exit, live prompt and Escape tap 27 / hold preserved GetKey for 97
+PASS denied one-click entry, reveal, exit, live prompt and Escape tap 27 / hold preserved GetKey for 97

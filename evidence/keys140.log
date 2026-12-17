@@ -1,0 +1,10 @@
+PASS toolbar Shift+F7 '0.000599s\nT:/Home>\n1 Chronicles 28:4\n\n\n28:4 Howbeit the LORD God of Israel ch\nse me before all the h'
+PASS physical F7 with Unidentified key and Shift '0.000500s\nT:/Home>\nGalatians 3:6\n\naccounted to him for righteousness.\n\n3:7 Know ye therefore that th'
+PASS F7 by toolbar and physical scan with Unidentified key, Esc clears the inserted word
+PASS keyboard Shift+F7 '0.001200s\nT:/Home>\n1 Kings 21:11\n\n\n21:11 And the men of his city, even th\n elders and the nobles who'
+PASS toolbar after browser disk restart '0.000600s\nT:/Home>\nDeuteronomy 22:9\n\n\n22:9 Thou shalt not sow thy vineyard w\nth divers seeds: lest t'
+PASS toolbar in fullscreen '0.000300s\nT:/Home>\nLeviticus 8:4\n\n\n8:4 And Moses did as the LORD commande\n him; and the assembly was'
+PASS toolbar Shift+F6, Shift+Esc and prompt
+PASS toolbar F6, two settings dialogs, timer samples 10 and <Song>
+PASS Unidentified physical F6 Shift+F6, Shift+Esc and prompt
+PASS Unidentified physical F6 F6, two settings dialogs, timer samples 10 and <Song>

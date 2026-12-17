@@ -1,0 +1,15 @@
+Chromium 160.0.8195.19 http://127.0.0.1:8120/
+Guest Cedar.HC returned 139
+PASS named session download TempleOS-Cedar-139.tsession 2208 21ac77f99c7a67b63bd4fec55a31df3be58c3d8878a6c423f2751aa3631b05e2
+New selection Cedar 139
+Guest Cedar.HC returned 139
+PASS backup kept its name and executable file in a fresh profile
+Guest Cedar.HC returned 241
+PASS rejected damaged backup, session list unchanged Session file checksum failed.
+PASS rejected damaged backup, session list unchanged Session disk checksum failed.
+New selection Cedar 139 (2)
+Guest Cedar.HC returned 139
+Guest Cedar.HC returned 357
+Guest Cedar.HC returned 241
+Guest Cedar.HC returned 357
+PASS repeat import created independent copies, returning 241 and 357 after reload

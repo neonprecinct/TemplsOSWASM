@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111235">
+<title>TempleOS · Launch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath fill='%23171a48' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffd879' d='M13 3h6v7h8v5h-8v14h-6V15H5v-5h8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="launch.css">
+<script type="module" src="launch.js"></script>
+<script>
+  addEventListener("DOMContentLoaded", () => {
+    const loading = document.getElementById("loading");
+    if (!loading || loading.hidden) return;
+    loading.textContent = location.protocol === "file:" ?
+      "Run ./start in the extracted folder and open the printed HTTP address." :
+      "Launcher unavailable. Check the local server and reload the page.";
+  });
+</script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main id="landing">
+  <header>
+    <h1><span class="sr">TempleOS</span><canvas id="wordmark" aria-hidden="true"></canvas></h1>
+    <div class="version">V5.03 <i></i> WebAssembly</div>
+  </header>
+  <form id="options" class="panel">
+    <section id="library" aria-label="Sessions">
+      <div class="row">
+        <label class="caption" for="sessionList">Sessions</label>
+        <div class="commands">
+          <button type="button" id="backupSession" title="Download a copy of the saved disk and its session name" hidden disabled><i data-icon="download"></i>Back up</button>
+          <button type="button" id="restoreSession" title="Open a .tsession backup as a separate browser disk"><i data-icon="open"></i>Restore backup</button>
+        </div>
+      </div>
+      <select id="sessionList" aria-label="Saved sessions"><option value="">New session</option></select>
+      <div id="sessionEdit" class="row">
+        <label for="sessionName">Name</label>
+        <input id="sessionName" aria-label="Session name" placeholder="Optional session name" type="text" autocomplete="off" maxlength="96" spellcheck="false">
+        <button type="button" id="renameSession" hidden>Save name</button>
+      </div>
+    </section>
+    <fieldset>
+      <legend>Boot from</legend>
+      <div class="devices">
+        <label><input type="radio" name="source" value="live" checked><span><i data-icon="cd"></i>Live CD</span></label>
+        <label><input type="radio" name="source" value="browser"><span><i data-icon="disk"></i>Browser disk</span></label>
+        <label><input type="radio" name="source" value="file"><span><i data-icon="folder"></i>Local disk</span></label>
+      </div>
+    </fieldset>
+    <p id="sourceHint" class="note">Start fresh. Choose Session → Sync now to save your work.</p>
+    <div id="browser" class="source stack" hidden>
+      <div class="row"><span id="stored">Checking this browser…</span><button class="text" type="button" id="manage">Manage</button></div>
+    </div>
+    <div id="file" class="source stack" hidden>
+      <div class="row"><button id="pick" type="button">Open .tvol file</button><button id="folder" type="button">Choose folder</button></div>
+      <button type="button" id="recent" hidden></button>
+      <select id="files" aria-label="Disk in selected folder" hidden></select>
+      <div id="fileHint" class="note">Choose a RedSea disk from this web port.</div>
+    </div>
+    <p id="trust" class="note" hidden>Only open trusted disks. Their startup code runs at launch.</p>
+    <div id="startup" class="source">
+      <label for="entry">Start at</label>
+      <select id="entry"><option value="nn">Desktop</option><option value="ny">Guided tour</option><option value="">Original prompts</option></select>
+    </div>
+    <fieldset class="display">
+      <legend>Display</legend>
+      <div class="modes">
+        <label><input type="radio" name="mode" value="original" checked><span><i class="radio"></i>Original <small>640 × 480</small></span></label>
+        <label><input type="radio" name="mode" value="window"><span><i class="radio"></i>Fit window</span></label>
+      </div>
+    </fieldset>
+    <button id="launch" type="submit" class="primary" disabled><i data-icon="play"></i><span id="launchText">Launch TempleOS</span></button>
+    <div class="links">
+      <button id="install" type="button"><i data-icon="install"></i>Install to disk</button>
+      <b id="linkRule"></b>
+      <button id="guide" type="button"><i data-icon="help"></i>Quick guide</button>
+    </div>
+    <p id="message" role="alert" hidden></p>
+    <p id="loading" class="note">Loading controls…</p>
+    <noscript>This launcher needs JavaScript. Use the included start script.</noscript>
+  </form>
+  <footer>TempleOS by Terry A. Davis</footer>
+</main>
+<section id="session" hidden aria-label="Running TempleOS">
+  <nav id="tools" aria-label="Session controls">
+    <button id="home" title="Sync or end session" aria-label="Session"><i data-icon="home"></i><span>Session</span></button>
+    <span id="name"></span>
+    <button id="keys" title="TempleOS function keys" aria-label="Keys"><i data-icon="keys"></i><span>Keys</span></button>
+    <button id="disks" title="Disk controls" aria-label="Disk controls"><i data-icon="disk"></i><span>Disks</span></button>
+    <button id="screen"><i data-icon="screen"></i><span id="resolution">640 × 480</span></button>
+    <button id="escape" title="Send Escape to TempleOS (Ctrl + [)" hidden>Esc</button>
+    <button id="expand" title="Full screen" aria-label="Full screen" aria-pressed="false"><i data-icon="expand"></i><span>Full screen</span></button>
+    <button id="fill" title="Hide toolbar (Alt + Shift + O)" aria-label="Hide toolbar" aria-pressed="false"><i data-icon="up"></i></button>
+  </nav>
+  <div id="peek" hidden>
+    <button id="floatingEsc" title="Send Escape to TempleOS (Ctrl + [)" aria-label="Send Escape" hidden>Esc</button>
+    <button id="reveal" title="Show toolbar (Alt + Shift + O)" aria-label="Show toolbar" hidden><i data-icon="down"></i>Menu</button>
+  </div>
+  <div id="viewport"></div>
+  <div id="toast" role="status" hidden></div>
+</section>
+<div id="wait" hidden role="status"><div class="panel"><i data-icon="cd"></i><strong>Starting TempleOS…</strong><div class="meter"></div><button id="stop">Cancel</button></div></div>
+<dialog id="controls" class="panel" aria-labelledby="heading">
+  <div class="row heading"><h2 id="heading"></h2><button id="close" aria-label="Close"><i data-icon="x"></i></button></div>
+  <div id="content"></div>
+  <p id="info" role="status" hidden></p>
+</dialog>
+<input id="sessionImport" type="file" accept=".tsession" hidden>
+<input id="oneFile" type="file" accept=".tvol" hidden>
+<input id="directory" type="file" webkitdirectory multiple hidden>
+</body>
+</html>

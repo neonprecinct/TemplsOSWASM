@@ -1,0 +1,11 @@
+Chromium 160.0.8195.19
+PASS renamed the remembered disk from Local disk after reload
+PASS distinct names persisted for identical Home.tvol files in separate folders
+PASS sync updated only Disks/Home.tvol f2ccade13522ec028b2a98d294109a65a47ef502bd6db07917340e92bc049eba
+PASS sync updated only Disks/Home.tvol 755704ee3259750df0a3df609c74dcf24a1fc10e1e76a3e27f7c37a7a4b36b28
+PASS Home & notes survived sync and explicit Reopen, HolyC returned 544
+PASS sync updated only Disks/One/Two/Home.tvol b95e2a529409ce282cccd0a78d216963b3fb4c6eafa8379c577e2e88890b1c4f
+PASS sync updated only Disks/One/Two/Home.tvol 984cb1be89a180566adaf475f0de21af872a570579997a85a0af713cc14cd10f
+PASS Compiler exercises survived sync and explicit Reopen, HolyC returned 714
+PASS switching from the nested disk by name reopened the first disk, HolyC returned 544
+PASS both friendly names appeared before either folder entry was selected

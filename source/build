@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export ZIG_GLOBAL_CACHE_DIR="${TMPDIR:-/tmp}/temple-zig-cache"
+python3 build.py
