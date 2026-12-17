@@ -1,6 +1,6 @@
-"""Check a stock Chromium tab, a restricted iframe and a refused fullscreen request.
+"""Check tab expansion in stock Chromium, a restricted iframe and a page that refuses website fullscreen.
 
-Run python3 tests/fullscreen140.py with Playwright Chromium installed.
+Run python3 tests/fullscreen141.py with Playwright Chromium installed.
 URL selects the running launcher. No browser extensions are needed.
 """
 import os

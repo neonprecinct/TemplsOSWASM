@@ -2,6 +2,10 @@
 
 Tested December 17, 2026 in isolated Linux browser profiles. The [24 files served on port 8101](evidence/141/live141.log) matched the package. Only the launcher HTML, CSS and JavaScript changed in the runtime. The WebAssembly module, build inputs, ISO and base volume match build 140. The independent 200-check workflow result belongs to build 136. These tests cover the launcher.
 
+## GitHub Pages
+
+The [published launcher](https://neonprecinct.github.io/TemplsOSWASM/) passed a separate check after the [build 141 deployment](https://github.com/neonprecinct/TemplsOSWASM/actions/runs/50187492861). All [24 public runtime files](evidence/141/pages-webcheck141.log) matched the release byte for byte, including the module served as `application/wasm`. Fresh [Chrome](evidence/141/pages-chrome.log) and [Firefox](evidence/141/pages-firefox.log) profiles booted the public URL and ran the desktop tests below. Both returned 27 for an Escape tap and 42 for `6*7;`.
+
 ## Escape and browser controls
 
 | Test | Result |
