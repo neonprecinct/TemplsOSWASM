@@ -1,6 +1,0 @@
-{"CSpriteBase",1,{"type"},{1}},
-{"CSpriteColor",2,{"type","color"},{1,1}},
-{"CSpritePt",9,{"type","x1","y1"},{1,4,4}},
-{"CSpritePtPt",17,{"type","x1","y1","x2","y2"},{1,4,4,4,4}},
-{"CSpritePtRad",13,{"type","x1","y1","radius"},{1,4,4,4}},
-{"CSpriteT",5,{"type","thick"},{1,4}},

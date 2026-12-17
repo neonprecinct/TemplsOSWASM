@@ -1,5 +1,0 @@
-{"PortAccountKey",1480},
-{"PortPackedDCLighting",529},
-{"PortPackedDCMat4x4Set",528},
-{"PortPackedDCRst",532},
-{"PortPackedDCTransform",524},

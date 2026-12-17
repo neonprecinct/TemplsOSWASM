@@ -1,7 +1,0 @@
-# Local TempleOS saves and temporary test output
-*.tvol
-*.tsession
-*.img
-__pycache__/
-*.py[cod]
-.DS_Store

@@ -1,9 +1,0 @@
-PASS original prompts, N twice
-PASS fullscreen, hide, key reveal, focus and 64
-PASS folder install via private test directory Saved TempleOS-2026-12-17T23-33-21-998Z.tvol · 37.2 MiB
-Checking first command after close
-PASS distinct disk copy Saved TempleOS-2026-12-17T23-33-23-420Z.tvol · 3 KiB
-PASS multi-file selection, saved source ran from folder
-PASS offline startup files stored
-PASS offline launcher and live desktop
-PASS guided tour entry
