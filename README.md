@@ -1,85 +1,60 @@
-# TempleOS V5.03 · Web launcher 140
+# TempleOS V5.03 for WebAssembly
 
-Run `./start` from the extracted folder with Python 3 and open the printed address, normally [127.0.0.1:8101](http://127.0.0.1:8101/). On Windows run `python -m http.server 8101 --bind 127.0.0.1` from that folder. Leave the server running. All files and disk operations stay local.
+**[Launch TempleOS in your browser](https://neonprecinct.github.io/TemplsOSWASM/)** · [User guide](GUIDE.md) · [Tests and evidence](TESTS.md) · [Source](source/)
 
-## Start here
+This project brings Terry A. Davis’s TempleOS to the web. It runs a source-level port on WebAssembly with browser graphics, keyboard input and local storage. It preserves the public-domain V5.03 ISO and uses no x86 emulation or instruction translation.
 
-Choose **Launch TempleOS** for a fresh desktop. Enter `6*7;` and press Enter, or select **Guided tour** before launching. To keep your work, save your documents in TempleOS, then choose **Session → Sync & end session**.
+[![TempleOS launcher with the Live CD and original 640 by 480 display selected](evidence/Start140.png)](https://neonprecinct.github.io/TemplsOSWASM/)
 
-**Full screen** expands the view and hides the toolbar. Select **Menu** to bring it back. On desktop, pressing **F11** also hides the toolbar automatically. This is the easiest way to keep physical Escape working in Firefox and Chrome without installing anything.
+## First boot
 
-For a button that uses the same browser window mode as F11, load the separate **TempleOS-Fullscreen-140** add-on. Its README explains Chrome's **Load unpacked** and Firefox's **Load Temporary Add-on**. It only handles trusted clicks on the local launcher at port 8101. Firefox removes the temporary add-on on restart. The port also works without it.
+1. Open the [web launcher](https://neonprecinct.github.io/TemplsOSWASM/) in desktop Chrome, Chromium or Firefox. A physical keyboard works best.
+2. Leave **Live CD** selected. Choose **Desktop** for the prompt or **Guided tour** to explore TempleOS. The default display keeps the original 640 × 480 resolution and 16 colors.
+3. Click **Launch TempleOS**. The guest downloads about 53 MiB of WebAssembly and disk data on first launch.
+4. At the prompt, type `6*7;` and press Enter. The answer should be `42`.
 
-## Name a session
+## Save a session
 
-1. On the landing page, choose a saved session or pick **Local disk** and open a disk. If the last disk already appears after **Reopen**, you can name it here without opening it first.
-2. In the **Session name** field, enter a name and click **Save name** or **Rename**. Enter works too. To clear the name, empty the field and click **Rename**. Names can be up to 48 characters. You can change the session name without changing the disk filename or contents.
-3. Next time, use the **Sessions** list or **Reopen** with the name you chose. Names stay in this browser profile at this exact address. Local entries use a saved file handle where supported. A browser may prompt again for access. With file-only selection, choose the matching file again using the same relative path and contents.
+Give a fresh session a name before launch. Save documents in TempleOS first, then choose **Session → Sync & end session** to save the T: disk and return to the launcher. **Sync now** saves while you continue working. **Dispose session** discards changes since the last sync.
 
-For a fresh disk, select **New session**, type a name and launch **Live CD**. Choose **Session → Sync & end session** to save your work as a separate browser disk. You can also use **Sync now** and keep working. A name on a new Live CD session is a draft until you save.
+- **Browser disk** stores data in the current browser profile at this site address. Your localhost and GitHub Pages saves are separate.
+- **Local disk** opens a `.tvol` file. If the browser grants write access, sync can update the original file. Otherwise, save the download and select it again to verify.
+- **Back up** downloads a `.tsession` containing the session name and saved disk. Use **Restore backup** to bring it to a different browser or to this site. Restore creates a separate browser copy. Only launch disks you trust.
+- **Install to disk** creates a 64 MiB virtual RedSea drive. The installer leaves physical partitions alone.
 
-**Back up** downloads a `.tsession` file with the name and saved T: disk. Save your files and sync before backing up. **Restore backup** checks the backup and creates a separate browser disk, adding a number for a duplicate name. Select **Launch TempleOS** to start it. No local file path, permission, live process, unsaved editor state, A: or F: is carried over. A disk-only `.tvol` download has no session name. Both formats require the matching `volume.dat`. Keep a copy of this package with your backups. There is no cloud sync.
+Keep your own backup. Clearing site data can remove saved disks. The guest does not upload disk edits to GitHub. Export A: and F: separately before leaving.
 
-## Launch or install
+## Full screen and keyboard
 
-- **Live CD** starts from the supplied volume. Choose Desktop, Guided tour or Original prompts. Desktop sends N twice. The tour sends N then Y. At the prompt enter `6*7;` to try HolyC.
-- **Browser disk** reopens T: in this profile at this address. The default browser disk shares the slot used by builds 136–138. Named new sessions have separate storage. Renaming any disk keeps its slot. Ports, profiles, localhost and 127.0.0.1 can have separate saves.
-- **Local disk** opens a `.tvol` disk. Choose folder lists disks under that folder, newest first. For unnamed disks with the same filename, check the relative path. Where available, Reopen requests access to the last selected file. Selecting a folder does not mount the host filesystem.
-- **Install to disk** runs the guest installer to create a 64 MiB virtual RedSea disk. On the launcher it uses the Live CD. During a session it copies current T: files. Choose browser storage, a folder where supported, or download. Installation creates Home defaults and omits the PC kernel and compiler binaries. It leaves physical disks and boot sectors alone.
+Press **F11** from the desktop to expand the browser window and hide the toolbar. Tap **Esc** to send Escape to a program. Hold it for about 1.2 seconds to bring the toolbar back. Chrome may also leave fullscreen on a long hold. **Menu** restores the controls.
 
-Only boot disks you trust. A disk boot executes its startup files. Choose **Original prompts** for custom startup code. To recover files using the supplied startup sequence, launch the Live CD and use **Shift+F2 → Load backup**. A drive restore turns off automatic sync. Restoring a browser copy keeps its saved slot. Loading an external backup prepares a separate browser slot for the next sync.
+The website fullscreen API lets the browser reserve Esc. Use **F11** if you want to keep physical Escape inside TempleOS. The optional [window fullscreen add-on](TempleOS-Fullscreen-140/) works only on the local launcher at `127.0.0.1:8101`.
 
-## Session
-
-**Save open documents inside TempleOS first.** Sync copies T: including saved files. It excludes running tasks, unsaved editor buffers, A: and F:. Export the other drives from **Disks → More drives** before leaving. Use a session action before closing or refreshing the tab.
-
-| Action | What happens |
+| Control | Use |
 | --- | --- |
-| **Sync now** | Save T: and stay in the same session. Close the panel to resume. |
-| **Sync & end session** | Save T: and return to the launcher with the saved disk selected. |
-| **Sync to new session** | Save T: and boot the saved bytes in a fresh guest. The old guest stays available until the new one finishes startup. |
-| **Dispose session** | Confirm that you want to discard changes since the last save. Stored disks stay intact. |
+| **Keys** | Send function keys or Escape to the guest when the browser intercepts them. |
+| **Alt+Shift+O** | Hide or reveal the toolbar. |
+| **Shift+F2** | Open drive tools, offline startup and recovery options. |
+| **F6 / Shift+F6** | Start God Song or God Doodle. |
+| **F7 / Shift+F7** | Insert God Word or select a Bible passage. |
 
-Select **Browser disk** or **Local disk** at the top of Session. Booting a disk selects that disk as the initial target. A named Live CD starts with browser storage. An unnamed Live CD remembers the last destination type and asks for a local file on first use. A failed or canceled save leaves the guest open. After a conflict, keep both versions by saving a separate copy.
+## Run locally
 
-**Auto-sync every 5 minutes** is optional. Turning it on syncs immediately. It runs while the tab is visible, waits for the drive or session menu to close, and pauses on errors. It continues through **Sync to new session**. Changing targets turns it off. Enable it again after a new launch. Closing a tab does not perform a final sync. Use **Sync & end session** to finish.
+Clone the repository or [download the source archive](https://github.com/neonprecinct/TemplsOSWASM/archive/refs/heads/main.zip) and extract it. With Python 3 installed, run these commands from a terminal.
 
-### Browser storage
+```sh
+git clone https://github.com/neonprecinct/TemplsOSWASM.git
+cd TemplsOSWASM
+./start
+```
 
-The launcher keeps the previous distinct version when replacing a saved disk. Use **Browser disk → Manage** to download the current or previous copy. Deleting the browser disk removes both. Storage can be cleared by the browser. Keep a separate download for important work. Avoid editing the same disk in other tabs.
+On Windows, open the extracted directory and run `py -m http.server 8101 --bind 127.0.0.1`. Open [127.0.0.1:8101](http://127.0.0.1:8101/) and keep the server running. Opening index.html directly cannot load the guest. The prebuilt module is included.
 
-### Local files
+## Implementation and verification
 
-Where writable file handles are available, allow write access to update the **same directory and filename**, including a file chosen in a nested folder. After a folder install, choose **Boot installed disk** to use that file directly. **Save as** changes the local target. **Disks → Save a new copy to a folder** makes a separate timestamped backup. Local in-place updates do not maintain a recovery copy. Keep backups and avoid simultaneous edits in other applications.
+- [Build 140 guide](GUIDE.md) and [browser tests](TESTS.md) describe the launcher, disk handling and the optional add-on.
+- [Build inputs](source/) and [rebuild script](rebuild) accompany the WebAssembly module. Use `sha256sum -c SHA256SUMS` to check the files in this checkout.
+- [Mounted compiler project](https://neonprecinct.github.io/TemplsOSWASM/project.html) and [compiler procedures](https://neonprecinct.github.io/TemplsOSWASM/compiler.html) provide separate compiler checks.
+- The earlier build 136 passed a fixed 200-check workflow review. The source inventory counted 2,867 HolyC bodies with at least partial work, including target adaptations. Execution evidence covered 2,064 definitions. Neither figure establishes that every TempleOS program or hardware feature works in a browser.
 
-Where the browser cannot write directly, including Firefox in our tests, sync requests a download with the disk name. Save it in the original folder if desired, then choose **Select saved disk** and select the downloaded file. The launcher verifies its contents before ending or restarting. Browsers may rename downloads. Automatic local sync requires writable file access. Browser auto-sync also works in Firefox.
-
-A `.tvol` contains RedSea sectors relative to the matching `volume.dat`. Keep this package with your disks. Use **Shift+F2 → Offline startup** to store or refresh a separate offline copy of the launcher. Refresh this copy after upgrading. Saving offline startup files is independent of saving your disk.
-
-## Display and keys
-
-**Original** uses Terry A. Davis’s 640 × 480, 16-color mode from `T:/Doc/Charter.DD`. Click the resolution for scaled 4:3, 1:1 pixels where space permits, or adaptive **Fit window**. Use the chevron or **Alt+Shift+O** to hide and reveal the toolbar.
-
-| Action | What to expect |
-| --- | --- |
-| **Full screen** with the optional add-on, or **F11** | The whole browser window expands. Tap Esc for TempleOS. Hold it for about 1.2 seconds to show the menu without closing the guest program. Chrome may also leave fullscreen on a hold. Firefox stayed fullscreen in our tests. |
-| **Full screen** without the add-on | The launcher requests website fullscreen. Allow keyboard access if offered. A browser can reserve Esc for leaving this mode. Send Esc using the on-screen button or **Ctrl + [**. To use the physical Esc key, return to the normal window and press F11. |
-| **Menu** | Reveal the toolbar. With the add-on, select **Exit full screen** to restore the window. A browser window expanded using F11 can always be toggled with F11. |
-| **Up chevron** | Hide the toolbar inside the current tab. This also works when website fullscreen is unavailable. |
-| **Alt+Shift+O** | Toggle the toolbar. When it reappears the Session button has keyboard focus. |
-
-Use the **Keys** menu if the keyboard or browser intercepts a function key. At the prompt and in the document editor the port supports the original bindings.
-
-| Key | Command |
-| --- | --- |
-| F11 in Keys | Send the guest F11 command. The physical key controls the browser. |
-| F7 | God Word inserts a word. |
-| Shift+F7 | God Passage selects a passage from the mounted Bible text. The selection can begin in the middle of a verse. |
-| F6 | God Song opens two settings forms. Accept settings with Esc and respond to the timer prompts. |
-| Shift+F6 | God Doodle opens the drawing. Follow the prompt and press Space repeatedly. Esc accepts the finished drawing. Shift+Esc cancels. |
-
-## Source and verification
-
-This package includes the public-domain [V5.03 ISO](TempleOS.ISO), browser source, [build inputs](source/), [rebuild script](rebuild) and [test notes](TESTS.md). The desktop module is built from source for WebAssembly without x86 emulation or instruction translation. The 200-check review remains attached to build 136. This release has separate targeted verification. General compatibility with all TempleOS programs and native disk formats is unproven.
-
-[Mounted compiler project](project.html) · [Compiler procedures](compiler.html) · [Direct desktop](desktop.html)
+The `gh-pages` branch contains the static runtime for GitHub Pages. The full source tree, build material, test evidence and original [TempleOS ISO](TempleOS.ISO) are on `main`.
