@@ -926,15 +926,6 @@ export async function start(
     const disk = () => mem.subarray(os.mount(), os.mount()+DISK_BYTES);
     return {
       canSync: () => !restarting && !storage.visible(),
-      typeText(text) {
-        if (restarting || storage.visible()) return;
-        flushFocusKeys();
-        for (const c of text.replace(/\r\n?/g, "\n")) {
-          // Larger values can be interpreted as guest function keys.
-          if (c.codePointAt(0) <= 255) key(c === "\n" ? 13 : c.charCodeAt(0));
-        }
-        draw();
-      },
       tap(code,shiftKey=false) {
         // Ctrl+[ is one host shortcut. A pending Ctrl prefix must never
         // satisfy the guest's blocking GetKey before the Escape arrives.
