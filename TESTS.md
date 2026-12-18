@@ -20,6 +20,10 @@ The [published launcher](https://neonprecinct.github.io/TemplsOSWASM/) passed a 
 
 ## Reproduce the checks
 
+Run `python3 tests/mobile.py` against `./start` with Python Playwright, Pillow and Chromium. Set `CHROMIUM` for a system Chromium binary. The Pixel 7 profile test reads the guest canvas and checks HolyC mouse messages before and after typing, full screen, text edits, composition and paste. It cannot verify that Gboard opens on Android.
+
+To check on a phone, launch Live CD and tap the toolbar keyboard icon. Type `6*8`, delete the 8, then type `7;` and press Enter. Look for `42`. Type `GetMsg(,,1<<MSG_MS_L_DOWN);` and press Enter. Tap the left terminal. Look for `5` and check that the keyboard stays closed on subsequent screen taps.
+
 Use a disposable copy and temporary profiles. The desktop tests require Weston, Xwayland, Metacity and XTest on Linux. The harness verifies the private display before sending input.
 
 Run `./start` in a disposable extracted copy. Use Python 3 with Playwright, Chromium, Pillow and websockets, plus Firefox. The add-on tests require the separate TempleOS-Fullscreen-140 folder beside the launcher, or set ADDON to its full path. In a Git checkout set `export ADDON="$PWD/TempleOS-Fullscreen-140"`. Desktop tests also require the private Linux display tools described above, xprop, libX11 and libXtst. For the unpacked add-on use a full Chromium binary supporting unpacked extensions. The Chrome desktop test uses /usr/bin/google-chrome.

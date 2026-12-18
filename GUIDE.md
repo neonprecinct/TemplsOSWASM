@@ -69,7 +69,7 @@ A `.tvol` contains RedSea sectors relative to the matching `volume.dat`. Keep th
 | **Up chevron** | Hide the toolbar again when the browser window or website is already fullscreen. |
 | **Alt+Shift+O** | Toggle the toolbar. When it reappears the Session button has keyboard focus. |
 
-Use the **Keys** menu if the keyboard or browser intercepts a function key. At the prompt and in the document editor the port supports the original bindings.
+On a touch screen, tap the toolbar keyboard icon to type. Tapping the display sends a click to TempleOS. Use **Keys** (shown as **Fn** on touch screens) if the keyboard or browser intercepts a function key. At the prompt and in the document editor the port supports the original bindings.
 
 | Key | Command |
 | --- | --- |

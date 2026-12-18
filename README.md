@@ -26,6 +26,8 @@ Keep your own backup. Clearing site data can remove saved disks. The guest does 
 
 ## Full screen and keyboard
 
+On a touch screen, tap the **keyboard icon** in the toolbar to type. Tap the TempleOS display to click in the guest. **Fn** opens the function keys and Escape. If the toolbar is hidden, tap **Menu** first.
+
 Click **Full screen** to fill the tab. Tap **Esc** to send Escape to a program. Hold it for about 1.2 seconds or select **Menu** to bring back the toolbar. For the entire display, press **F11** on desktop Chrome or Firefox. Chrome may also leave fullscreen on a long hold.
 
 **Display → Website fullscreen** can hide browser bars on supported devices, but the browser may reserve Esc in that mode. Use the on-screen **Esc** button or **Ctrl + [**. The optional [window fullscreen add-on](TempleOS-Fullscreen-140/) gives one-click window fullscreen only on the local launcher at `127.0.0.1:8101`.

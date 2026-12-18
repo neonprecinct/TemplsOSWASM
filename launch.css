@@ -309,3 +309,15 @@ footer::before{content:"";position:absolute;inset:-8px -32px;z-index:-1;backgrou
 #tools #fullKey{font:600 11px/1.3 var(--mono);border:1px solid #887552;border-bottom-width:2px;border-radius:4px;padding:1px 4px;color:#fff1ce}
 #content #websiteFull{margin-top:5px}
 @media(max-width:520px){#tools #fullKey{display:none}}
+
+/* Only the toolbar icon is editable. The desktop keeps its entire hit area. */
+#softKeys{display:grid;place-items:center;flex:none;color:var(--gold)}
+#softKeys textarea,#softKeys i{grid-area:1/1}
+#softKeys textarea{width:44px;height:44px;border:1px solid #7879a8;border-radius:5px;
+ background:#272953;color:transparent;caret-color:transparent;font-size:16px;
+ overflow:hidden;resize:none;cursor:pointer}
+#softKeys textarea:focus{outline:2px solid var(--gold);background:#494065}
+#softKeys i{display:flex;pointer-events:none}
+#softKeys svg{width:24px;height:24px}
+#softKeys:not([hidden]) + #keys :is(i,span){display:none}
+#softKeys:not([hidden]) + #keys::before{content:"Fn";font:600 15px var(--mono)}
