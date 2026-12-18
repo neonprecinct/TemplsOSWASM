@@ -273,6 +273,41 @@ $("tools").addEventListener("click",e=>{
  machine.frame.contentWindow.focus();
  toast("Close the Shift+F2 drive menu first.");
 },true);
+// Keep typing in the toolbar. Moving focus out of the guest on a canvas
+// tap would interrupt the guest's own pointer handling.
+const softKeys=$("softKeys");
+if(softKeys && navigator.maxTouchPoints){
+ const keyboard=softKeys.querySelector("textarea");
+ let composing=false;
+ function resetKeyboard(){
+   // A character before the caret lets input-only Backspace delete something.
+   keyboard.value=" ";
+   keyboard.setSelectionRange(1,1);
+ }
+ keyboard.onfocus=resetKeyboard;
+ keyboard.onclick=()=>{
+   if(!composing && keyboard.value===" ")keyboard.setSelectionRange(1,1);
+ };
+ keyboard.onblur=()=>{
+   composing=false;
+   keyboard.value="";
+ };
+ function commitKeyboard(){
+   if(document.activeElement!==keyboard || composing)return;
+   const value=keyboard.value;
+   resetKeyboard();
+   if(machine && !modal.open && !boot)
+     machine.api.typeText(value===""?"\b":value.replace(/^ /,""));
+ }
+ keyboard.addEventListener("compositionstart",()=>{composing=true;});
+ keyboard.addEventListener("compositionend",()=>{
+   composing=false;
+   commitKeyboard();
+ });
+ // Native typing, paste and deletion all produce input. Sending keydown
+ // as well would deliver the same character twice.
+ keyboard.oninput=e=>{if(!e.isComposing)commitKeyboard();};
+}
 function sendEscape(){
  if(!machine || modal.open || boot)return;
  const guest=machine.frame.contentWindow;
@@ -966,6 +1001,7 @@ function activate(result,title,sync){
  machine={...result,title,sync};
  $("wait").hidden=true;
  document.title="TempleOS · "+title;
+ if(softKeys)softKeys.hidden=!navigator.maxTouchPoints || !result.api.typeText;
  listenKeys(result.frame.contentWindow);
  result.frame.style.visibility="";
  layout();result.frame.contentWindow.focus();
