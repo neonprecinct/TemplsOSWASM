@@ -650,6 +650,8 @@ export async function start(
   const typing = document.createElement("textarea");
   typing.setAttribute("aria-label", "TempleOS keyboard");
   typing.tabIndex = -1;
+  typing.inputMode = "text";
+  typing.enterKeyHint = "enter";
   typing.autocapitalize = "off";
   typing.setAttribute("autocorrect", "off");
   typing.autocomplete = "off";
@@ -658,8 +660,11 @@ export async function start(
                          "opacity:0;pointer-events:none;font-size:16px";
   document.body.append(typing);
   canvas.addEventListener("click", e => {
-    if (e.pointerType === "touch" && !restarting && !storage.visible())
+    if ((e.pointerType === "touch" || e.sourceCapabilities?.firesTouchEvents) &&
+        !restarting && !storage.visible()) {
       typing.focus({preventScroll:true});
+      typing.ownerDocument.defaultView.navigator.virtualKeyboard?.show();
+    }
   });
   // Keep one space before the caret so even an input-only Backspace
   // changes the value. Leave provisional IME text alone until committed.
@@ -667,8 +672,15 @@ export async function start(
     typing.value = " ";
     typing.setSelectionRange(1, 1);
   }
-  resetTyping();
   let composing = false;
+  typing.addEventListener("focus", resetTyping);
+  typing.addEventListener("click", () => {
+    if (!composing && typing.value === " ") typing.setSelectionRange(1, 1);
+  });
+  typing.addEventListener("blur", () => {
+    composing = false;
+    typing.value = "";
+  });
   typing.addEventListener("compositionstart", () => { composing = true; });
   typing.addEventListener("compositionend", () => {
     composing = false;
@@ -973,6 +985,7 @@ export async function start(
     }
     const disk = () => mem.subarray(os.mount(), os.mount()+DISK_BYTES);
     return {
+      typing,
       canSync: () => !restarting && !storage.visible(),
       tap(code,shiftKey=false) {
         // Ctrl+[ is one host shortcut. A pending Ctrl prefix must never

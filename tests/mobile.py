@@ -12,8 +12,10 @@ with sync_playwright() as p:
     page.tap("#launch")
     page.wait_for_function("document.title==='TempleOS · Live CD'")
     guest = page.frames[1]
-    guest.locator("canvas").tap(position={"x": 50, "y": 80})
-    assert guest.evaluate("document.activeElement.tagName === 'TEXTAREA'")
+    field = page.get_by_placeholder("Tap to type in TempleOS")
+    assert field.bounding_box()["height"] >= 44
+    field.tap()
+    assert field.evaluate("el => document.activeElement === el && el.inputMode === 'text'")
 
     def expect_tail(expected):
         view = screen(page).rstrip()
@@ -23,7 +25,7 @@ with sync_playwright() as p:
     # both without key events and with Chromium's full keyboard sequence.
     keyboard = page.keyboard
     keyboard.insert_text("6*89")
-    guest.evaluate("document.execCommand('delete')")
+    page.evaluate("document.execCommand('delete')")
     expect_tail("T:/Home>6*8")
     keyboard.press("Backspace")
     keyboard.type("7;")
@@ -40,7 +42,7 @@ with sync_playwright() as p:
     keyboard.insert_text("Get")
     expect_tail("T:/Home>Get")
     keyboard.insert_text("Key;")
-    guest.evaluate("document.execCommand('insertLineBreak')")
+    page.evaluate("document.execCommand('insertLineBreak')")
     keyboard.insert_text("a")
     expect_tail("=97\nT:/Home>")
 
@@ -48,6 +50,20 @@ with sync_playwright() as p:
     page.evaluate(r"navigator.clipboard.writeText('9*9;\r\n12')")
     keyboard.press("Control+v")
     expect_tail("=81\nT:/Home>12")
+    field.blur()
+    guest.locator("canvas").tap(position={"x": 50, "y": 80})
+    assert field.evaluate("el => document.activeElement === el")
+    keyboard.insert_text("3")
+    expect_tail("T:/Home>123")
+    # Simulate reduced space and check that the field remains tappable
+    # with the toolbar hidden. Desktop Chromium has no Android keyboard.
+    page.set_viewport_size({"width": 412, "height": 400})
+    page.tap("#expand")
+    page.locator("#tools").wait_for(state="hidden")
+    field.tap()
+    assert field.bounding_box()["y"] + 44 <= page.locator("#viewport").bounding_box()["y"]
+    keyboard.insert_text("4")
+    expect_tail("T:/Home>1234")
     assert not errors, errors
     print("PASS Pixel 7 profile: typing, deletion, Enter, composition, GetKey and paste")
     browser.close()
