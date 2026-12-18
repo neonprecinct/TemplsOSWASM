@@ -11,7 +11,7 @@ This project brings Terry A. Davis’s TempleOS to the web. It runs a source-lev
 1. Open the [web launcher](https://neonprecinct.github.io/TemplsOSWASM/) in desktop Chrome, Chromium or Firefox. A physical keyboard works best.
 2. Leave **Live CD** selected. Choose **Desktop** for the prompt or **Guided tour** to explore TempleOS. The default display keeps the original 640 × 480 resolution and 16 colors.
 3. Click **Launch TempleOS**. The guest downloads about 53 MiB of WebAssembly and disk data on first launch.
-4. On a phone, tap **Tap to type in TempleOS** above the display to open the keyboard. At the prompt, type `6*7;` and press Enter. The answer should be `42`.
+4. At the prompt, type `6*7;` and press Enter. The answer should be `42`.
 
 ## Save a session
 

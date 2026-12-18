@@ -645,61 +645,7 @@ export async function start(
       draw();
     }
   });
-  // A canvas cannot open the Android keyboard. Focus an editable control
-  // within the tap gesture, after the browser has handled pointer focus.
-  const typing = document.createElement("textarea");
-  typing.setAttribute("aria-label", "TempleOS keyboard");
-  typing.tabIndex = -1;
-  typing.inputMode = "text";
-  typing.enterKeyHint = "enter";
-  typing.autocapitalize = "off";
-  typing.setAttribute("autocorrect", "off");
-  typing.autocomplete = "off";
-  typing.spellcheck = false;
-  typing.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;" +
-                         "opacity:0;pointer-events:none;font-size:16px";
-  document.body.append(typing);
-  canvas.addEventListener("click", e => {
-    if ((e.pointerType === "touch" || e.sourceCapabilities?.firesTouchEvents) &&
-        !restarting && !storage.visible()) {
-      typing.focus({preventScroll:true});
-      typing.ownerDocument.defaultView.navigator.virtualKeyboard?.show();
-    }
-  });
-  // Keep one space before the caret so even an input-only Backspace
-  // changes the value. Leave provisional IME text alone until committed.
-  function resetTyping() {
-    typing.value = " ";
-    typing.setSelectionRange(1, 1);
-  }
-  let composing = false;
-  typing.addEventListener("focus", resetTyping);
-  typing.addEventListener("click", () => {
-    if (!composing && typing.value === " ") typing.setSelectionRange(1, 1);
-  });
-  typing.addEventListener("blur", () => {
-    composing = false;
-    typing.value = "";
-  });
-  typing.addEventListener("compositionstart", () => { composing = true; });
-  typing.addEventListener("compositionend", () => {
-    composing = false;
-    commitTyping();
-  });
-  typing.oninput = e => {
-    if (!composing && !e.isComposing) commitTyping();
-  };
-  function commitTyping() {
-    const value = typing.value;
-    resetTyping();
-    sendText(value === "" ? "\b" : value.replace(/^ /, ""));
-  }
   addEventListener("keydown", e => {
-    // Let native editing handle text once, including keyboards that
-    // generate both a keydown and an input event for the same edit.
-    if (e.target === typing && (composing || e.isComposing || e.keyCode === 229 ||
-        (!e.ctrlKey && !e.altKey && !e.metaKey &&
-         (e.key.length === 1 || e.key === "Enter" || e.key === "Backspace")))) return;
     if (restarting) { e.preventDefault(); return; }
     if (retiredArrows.has(e.code)) { e.preventDefault(); return; }
     if (directions?.keys.has(e.code) && directions.owner === os &&
@@ -865,19 +811,13 @@ export async function start(
       draw()
     }
   });
-  function sendText(text) {
-    if (!text || restarting || storage.visible()) return;
-    flushFocusKeys();
-    for (const c of text.replace(/\r\n?/g, "\n")) {
-      // Larger values can be interpreted as guest function keys.
-      if (c.codePointAt(0) <= 255) key(c === "\n" ? 13 : c.charCodeAt(0));
-    }
-    draw();
-  }
   addEventListener("paste", e => {
-    if (storage.visible()) return;
-    e.preventDefault();
-    sendText(e.clipboardData.getData("text/plain"));
+    flushFocusKeys();
+    if (storage.visible())
+      return;
+    for (const c of e.clipboardData.getData("text/plain"))
+      key(c === "\n" ? 13 : c.charCodeAt(0));
+    draw();
   });
   resize();
   let contextHandled = false, focusPointer = null;
@@ -985,7 +925,6 @@ export async function start(
     }
     const disk = () => mem.subarray(os.mount(), os.mount()+DISK_BYTES);
     return {
-      typing,
       canSync: () => !restarting && !storage.visible(),
       tap(code,shiftKey=false) {
         // Ctrl+[ is one host shortcut. A pending Ctrl prefix must never
