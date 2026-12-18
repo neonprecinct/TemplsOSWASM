@@ -684,6 +684,7 @@ for(const id of ["oneFile","directory"]){
 }
 $("files").onchange=selectedFile;
 function release(frame){
+ frame.typing?.remove();
  frame.templeHost=null;frame.remove();
 }
 function resetStage(){
@@ -967,6 +968,17 @@ function activate(result,title,sync){
  $("wait").hidden=true;
  document.title="TempleOS · "+title;
  listenKeys(result.frame.contentWindow);
+ // A direct tap on a visible, top-level editable field works even when
+ // Android declines to open the keyboard for focus inside the iframe.
+ if(navigator.maxTouchPoints && result.api.typing){
+   const field=result.frame.typing=result.api.typing;
+   field.removeAttribute("style");
+   field.removeAttribute("tabindex");
+   field.id="mobileTyping";
+   field.rows=1;
+   field.placeholder="Tap to type in TempleOS";
+   $("viewport").before(field);
+ }
  result.frame.style.visibility="";
  layout();result.frame.contentWindow.focus();
  syncWindow();if(windowFull&&!filled())fillTab(true,false);
