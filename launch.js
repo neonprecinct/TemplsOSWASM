@@ -267,66 +267,12 @@ function toast(msg,delay=5000){
 // The guest owns the Shift+F2 dialog. Never overlap an in-flight restore,
 // export or delete with a second disk action or disposal in the host.
 $("tools").addEventListener("click",e=>{
- if(!machine || !e.target.closest("#home,#keys,#disks,#screen,#keyboard"))return;
+ if(!machine || !e.target.closest("#home,#keys,#disks,#screen"))return;
  if(!machine.frame.contentDocument.querySelector("#drive[open]"))return;
  e.preventDefault();e.stopImmediatePropagation();
  machine.frame.contentWindow.focus();
  toast("Close the Shift+F2 drive menu first.");
 },true);
-// Only an explicit button press requests the phone keyboard. Canvas taps
-// continue to belong entirely to the guest.
-function addKeyboardButton(){
- const button=document.createElement("button");
- button.id="keyboard";
- button.textContent="Keyboard";
- $("keys").before(button);
- button.onclick=()=>{
-   if(!machine || modal.open || boot)return;
-   const {api}=machine;
-   // Mobile browsers require a focused editing host. Keep it out of the
-   // layout and remove it as soon as focus goes back to the desktop.
-   const ime=document.createElement("span");
-   ime.contentEditable="plaintext-only";
-   ime.inputMode="text";
-   ime.enterKeyHint="enter";
-   ime.autocapitalize="off";
-   ime.spellcheck=false;
-   ime.setAttribute("autocorrect","off");
-   ime.tabIndex=-1;
-   ime.style.cssText="position:fixed;top:0;left:0;opacity:0;pointer-events:none;font-size:16px";
-   function reset(){
-     // Leave a character for Android to delete on Backspace.
-     ime.textContent="\u200b";
-     getSelection().collapse(ime.firstChild,1);
-   }
-   let composing=false;
-   function commit(e){
-     if(composing || e.isComposing || document.activeElement!==ime)return;
-     let text=e.data;
-     if(e.inputType==="deleteContentBackward")text="\b";
-     if(e.inputType==="insertParagraph" || e.inputType==="insertLineBreak")text="\n";
-     // Send ordinary edits once without changing focus or the selection.
-     if(e.type==="beforeinput"){
-       if(!e.cancelable || !text)return;
-       e.preventDefault();
-     }else{
-       // Composition and non-cancellable edits have already changed the host.
-       text??=ime.textContent.replace(/^\u200b/,"");
-       reset();
-     }
-     if(text)api.typeText(text);
-   }
-   ime.onbeforeinput=commit;
-   ime.addEventListener("compositionstart",()=>{composing=true;});
-   ime.addEventListener("compositionend",e=>{composing=false;commit(e);});
-   ime.oninput=commit;
-   ime.onblur=()=>ime.remove();
-   $("tools").append(ime);
-   ime.focus({preventScroll:true});
-   reset();
-   navigator.virtualKeyboard?.show();
- };
-}
 function sendEscape(){
  if(!machine || modal.open || boot)return;
  const guest=machine.frame.contentWindow;
@@ -1020,7 +966,6 @@ function activate(result,title,sync){
  machine={...result,title,sync};
  $("wait").hidden=true;
  document.title="TempleOS · "+title;
- if(navigator.maxTouchPoints && result.api.typeText && !$("keyboard"))addKeyboardButton();
  listenKeys(result.frame.contentWindow);
  result.frame.style.visibility="";
  layout();result.frame.contentWindow.focus();
